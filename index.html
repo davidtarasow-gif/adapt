@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  overflow:hidden;
+  background:transparent;
+
+  font-family:'Montserrat',sans-serif;
+}
+
+#chat{
+  position:absolute;
+  left:20px;
+  top:20px;
+
+  width:700px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:6px;
+}
+
+.message{
+
+  animation:
+  show .25s forwards,
+  hide .4s forwards 18s;
+
+  opacity:0;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.badge{
+  width:20px;
+  height:20px;
+}
+
+.username{
+
+  font-size:22px;
+  font-weight:900;
+
+  color:white;
+
+  text-shadow:
+  0 2px 0 black,
+  0 0 8px rgba(0,0,0,.9);
+}
+
+.vip{
+
+  background:linear-gradient(
+  90deg,
+  #58d0ff,
+  #9d7bff,
+  #ff6ad5,
+  #58d0ff);
+
+  background-size:300%;
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  animation:gradient 3s linear infinite;
+}
+
+.text{
+
+  font-size:22px;
+  font-weight:900;
+
+  color:white;
+
+  text-shadow:
+  0 2px 0 black,
+  0 0 8px rgba(0,0,0,.9);
+}
+
+.emote{
+  width:32px;
+  height:32px;
+
+  transform:translateY(7px);
+}
+
+@keyframes show{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes hide{
+  to{
+    opacity:0;
+    transform:translateY(-10px);
+  }
+}
+
+@keyframes gradient{
+  0%{
+    background-position:0%;
+  }
+
+  100%{
+    background-position:100%;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="chat"></div>
+
+<script>
+
+const chat = document.getElementById('chat');
+
+function addMessage(user,text,vip=false){
+
+  const msg = document.createElement('div');
+  msg.className = 'message';
+
+  const row = document.createElement('div');
+  row.className = 'row';
+
+  if(vip){
+
+    const badge = document.createElement('img');
+
+    badge.className = 'badge';
+
+    badge.src =
+    'https://static-cdn.jtvnw.net/badges/v1/b817aba4-fad8-49e8-b88a-7cc744dfa6ec/3';
+
+    row.appendChild(badge);
+  }
+
+  const username = document.createElement('span');
+
+  username.className =
+  vip
+  ? 'username vip'
+  : 'username';
+
+  username.innerText = user + ':';
+
+  const message = document.createElement('span');
+
+  message.className = 'text';
+
+  message.innerHTML = text
+  .replaceAll(
+    'WWW',
+    '<img class=\"emote\" src=\"https://static-cdn.jtvnw.net/emoticons/v2/emotesv2_6415e9b3a4d94cf5b2fcb1c08e4cba07/default/dark/3.0\">'
+  );
+
+  row.appendChild(username);
+  row.appendChild(message);
+
+  msg.appendChild(row);
+
+  chat.appendChild(msg);
+
+  setTimeout(()=>{
+    msg.remove();
+  },18000);
+}
+
+addMessage(
+'adapt',
+'WWW THIS LOOKS CLEAN',
+true
+);
+
+addMessage(
+'david',
+'Это уже похоже на Adapt'
+);
+
+</script>
+
+</body>
+</html>
